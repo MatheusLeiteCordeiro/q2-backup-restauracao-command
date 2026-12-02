@@ -1,0 +1,12 @@
+# Java
+*.class
+out/
+bin/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Histórico gerado pela simulação
+historico.dat
