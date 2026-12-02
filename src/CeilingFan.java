@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: ventilador de teto com três velocidades. */
-public class CeilingFan {
+public class CeilingFan implements Serializable {
     public static final int OFF = 0, LOW = 1, MEDIUM = 2, HIGH = 3;
 
     private int speed = OFF;

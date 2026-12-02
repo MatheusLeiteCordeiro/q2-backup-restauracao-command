@@ -1,5 +1,7 @@
+import java.io.Serializable;
+
 /** Receiver: banheira de hidromassagem. */
-public class Hottub {
+public class Hottub implements Serializable {
     private int temperature;
 
     public void circulate() { System.out.println("Hidromassagem: circulando a agua"); }
