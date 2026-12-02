@@ -41,3 +41,21 @@ configurados antes da pane elétrica.
 O prompt usado e o passo a passo gerado pela IA estão em [`PROMPTS.md`](PROMPTS.md). Cada
 etapa do passo a passo corresponde a um commit: leia o histórico (`git log --reverse`) para
 acompanhar a evolução da solução.
+
+## Onde está o padrão Command
+
+| Participante | No código |
+|---|---|
+| Command | [`Command`](src/Command.java): `execute()`, `store()` e `load()` |
+| ConcreteCommand | records em `LightCommands`, `CeilingFanCommands`, `GarageDoorCommands`, `HottubCommands`, `SecurityControlCommands`, `SoundCommands`, `TVCommands` |
+| Receiver | `Light`, `CeilingFan`, `GarageDoor`, `Hottub`, `SecurityControl`, `Sound`, `TV` |
+| Invoker | [`RemoteControl`](src/RemoteControl.java): `executar()` grava o histórico, `recuperar()` reexecuta |
+| Client | [`Main`](src/Main.java): cria dispositivos e comandos e entrega ao controle |
+
+## Como o padrão resolve o problema
+
+Cada ação na casa é um **objeto** (`Command`), não uma chamada de método solta. Por ser
+objeto, a ação pode ser guardada: o controle grava cada comando executado no disco com
+`store()`. Depois da pane, `load()` traz os mesmos objetos de volta e o controle chama
+`execute()` de cada um na ordem original, levando todos os dispositivos ao estado de antes.
+O controle não conhece nenhum dispositivo: um dispositivo novo só precisa de seus comandos.
